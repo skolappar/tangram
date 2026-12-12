@@ -1,17 +1,28 @@
 # Tangram
 
-Ett läggpussel från Kina, *qīqiǎobǎn* (七巧板, ungefär ”sju skickliga brädor”), för fk–9. Barnet drar,
-vrider och vänder sju bitar ur en kvadrat tills de täcker en figur. 23 figurer: tio bilder och alla 13
-konvexa former. Del av serien **Världens spel** på skolappar.org.
+Tangram (qīqiǎobǎn 七巧板) är ett läggpussel från Kina: sju bitar ur en kvadrat blir en katt, en båt eller en raket. Dra, vrid och vänd bitarna – 23 figurer, alla 13 konvexa former, tips från Kotten. Geometri för fk–9, fungerar offline.
 
-- `index.html` – meny, figurval, kortet ”Var kommer spelet ifrån?”, spelet (SVG, ingen byggsteg).
-- `app.js` – bitarna, dra/vrida/vända, fästning mot hörn, kontroll av ytan, Kottens tips, testkroken `window.__tg`.
-- `figurer.js` – de 23 figurerna, var och en med en lösning (bit, vridning, spegling, läge).
-- `ursprung.js` + `style.css` – seriens ram (karta, tidslinje, ord, ”Visste du?”, ”Vi vet inte säkert”,
-  släktträd), likadan i alla spel i serien.
-- `kotten.js`, `kotten/`, `sma-ljud.js` – maskoten och de små ljuden (samma filer som i de andra apparna).
-- `larare.html` – för lärare: regler, Lgr22, källor, diskussionsfrågor.
-- `sw.js`, `manifest.webmanifest` – fungerar offline och kan läggas på hemskärmen.
+![Tangram](https://www.skolappar.org/images/234570a3963795c8d929ab8544e45af0.png)
+
+**Spela:** https://tangram.skolappar.org · **På Skolappar:** [skolappar.org/app/tangram](https://www.skolappar.org/app/tangram) · öppen källkod (MIT)
+
+## Läroplanen
+
+Tangram är gjord efter svensk läroplan (Lgr22) men är ännu inte kopplad till ett visst centralt innehåll på Skolappar.
+
+## Om Skolappar
+
+Tangram är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Tangram körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
+
+Det finns också en `Dockerfile` för att köra appen i en container.
 
 ## Regler (så som appen spelar dem)
 
@@ -55,3 +66,13 @@ få ett oväntat svar.
 
 Statisk sida. `Dockerfile` + `deploy/nginx.conf` (nginx på port 8080) som de andra apparna.
 Adress när den publiceras: https://tangram.skolappar.org/
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
